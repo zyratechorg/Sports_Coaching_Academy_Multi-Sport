@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing & Memberships - Velocity Sports Academy</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/darkmode.css">
+    <style>
+        .pricing-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            transition: transform var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+        .pricing-card:hover {
+            transform: translateY(-10px);
+        }
+        .pricing-card.featured {
+            border-color: var(--accent-orange);
+            box-shadow: 0 10px 30px rgba(255, 85, 0, 0.1);
+        }
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--accent-orange);
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            font-family: var(--font-heading);
+            margin: 20px 0;
+            color: var(--accent-blue);
+        }
+        .price span {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-family: var(--font-body);
+        }
+        .pricing-features {
+            text-align: left;
+            margin: 30px 0;
+            padding: 0;
+            list-style: none;
+        }
+        .pricing-features li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+        .pricing-features li::before {
+            content: '✔';
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+        .pricing-features li.disabled {
+            opacity: 0.5;
+        }
+        .pricing-features li.disabled::before {
+            content: '✖';
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo"><svg width="28" height="28" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle; margin-right:5px;"><defs><linearGradient id="v-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff" /><stop offset="100%" stop-color="#ff5500" /></linearGradient></defs><path d="M10,20 L50,90 L90,20 L70,20 L50,60 L30,20 Z" fill="url(#v-grad)"/><path d="M30,35 L50,85 L70,35 L60,35 L50,65 L40,35 Z" fill="url(#v-grad)" opacity="0.5"/></svg>VELOCITY<span>SPORTS</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="home-2.html">Home 2</a>
+                <a href="about.html">About</a>
+                <a href="coaches.html">Coaches</a>
+                <a href="facilities.html">Facilities</a>
+                <a href="memberships.html" class="active">Pricing</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button id="rtl-toggle" class="icon-btn" title="Toggle RTL">⇄</button>
+                <button id="theme-toggle" class="icon-btn theme-toggle" title="Toggle Theme">&#9728;&#65039;</button>
+                <a href="dashboard.html" class="icon-btn" title="Dashboard">㗊</a>
+                <a href="login.html" class="btn btn-primary btn-sm">Login</a>
+                <button id="mobile-menu-btn" class="mobile-menu-btn">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header" style="padding: 120px 0 60px; text-align: center; background: var(--bg-secondary);">
+        <div class="container">
+            <h1 class="hero-title animate-fade-in" style="font-size: 3rem;">TRAINING <span>PLANS</span></h1>
+            <p class="hero-subtitle animate-fade-in delay-1" style="max-width: 600px; margin: 0 auto; color: var(--text-secondary);">Choose the membership tier that aligns with your athletic goals.</p>
+        </div>
+    </header>
+
+    <section>
+        <div class="container">
+            <div class="grid grid-cols-3 gap-2">
+                
+                <!-- Basic Plan -->
+                <div class="pricing-card glass animate-fade-in delay-1">
+                    <h3 style="font-size: 1.5rem;">Development</h3>
+                    <div class="price">$99<span>/mo</span></div>
+                    <p style="color: var(--text-secondary);">Perfect for beginners looking to learn the fundamentals.</p>
+                    <ul class="pricing-features">
+                        <li>2 Group Sessions per week</li>
+                        <li>Basic facility access</li>
+                        <li>Monthly progress report</li>
+                        <li class="disabled">1-on-1 Coaching</li>
+                        <li class="disabled">Advanced Video Analytics</li>
+                    </ul>
+                    <a href="register.html" class="btn btn-outline" style="width: 100%;">Select Plan</a>
+                </div>
+
+                <!-- Pro Plan -->
+                <div class="pricing-card featured glass animate-fade-in delay-2">
+                    <h3 style="font-size: 1.5rem;">Elite</h3>
+                    <div class="price">$199<span>/mo</span></div>
+                    <p style="color: var(--text-secondary);">For dedicated athletes looking to compete.</p>
+                    <ul class="pricing-features">
+                        <li>5 Group Sessions per week</li>
+                        <li>Unlimited facility access</li>
+                        <li>Weekly progress report</li>
+                        <li>1-on-1 Coaching (1 session/mo)</li>
+                        <li class="disabled">Advanced Video Analytics</li>
+                    </ul>
+                    <a href="register.html" class="btn btn-primary" style="width: 100%;">Select Plan</a>
+                </div>
+
+                <!-- Champion Plan -->
+                <div class="pricing-card glass animate-fade-in delay-3">
+                    <h3 style="font-size: 1.5rem;">Pro Academy</h3>
+                    <div class="price">$349<span>/mo</span></div>
+                    <p style="color: var(--text-secondary);">Comprehensive training for future professionals.</p>
+                    <ul class="pricing-features">
+                        <li>Unlimited Group Sessions</li>
+                        <li>Priority facility access</li>
+                        <li>Daily progress tracking</li>
+                        <li>1-on-1 Coaching (4 sessions/mo)</li>
+                        <li>Advanced Video Analytics</li>
+                    </ul>
+                    <a href="register.html" class="btn btn-outline" style="width: 100%;">Select Plan</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 1. Detailed Feature Comparison -->
+    <section class="comparison-section bg-secondary" style="padding: 100px 0;">
+        <div class="container">
+            <h2 class="section-title text-center">Feature Breakdown</h2>
+            <div class="table-responsive" style="overflow-x: auto;">
+                <table class="compare-table glass">
+                    <thead>
+                        <tr>
+                            <th>Features</th>
+                            <th>Development</th>
+                            <th class="highlight">Elite</th>
+                            <th>Pro Academy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Facility Access</td>
+                            <td>Limited</td>
+                            <td class="highlight">Unlimited</td>
+                            <td>Priority</td>
+                        </tr>
+                        <tr>
+                            <td>Group Sessions</td>
+                            <td>2x / Week</td>
+                            <td class="highlight">5x / Week</td>
+                            <td>Unlimited</td>
+                        </tr>
+                        <tr>
+                            <td>1-on-1 Coaching</td>
+                            <td><span class="x-mark">✖</span></td>
+                            <td class="highlight">1x / Month</td>
+                            <td>4x / Month</td>
+                        </tr>
+                        <tr>
+                            <td>Custom Nutrition Plan</td>
+                            <td><span class="x-mark">✖</span></td>
+                            <td class="highlight"><span class="check-mark">✔</span></td>
+                            <td><span class="check-mark">✔</span> (Daily)</td>
+                        </tr>
+                        <tr>
+                            <td>O2 Tracking & Biometrics</td>
+                            <td><span class="x-mark">✖</span></td>
+                            <td class="highlight"><span class="x-mark">✖</span></td>
+                            <td><span class="check-mark">✔</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Team Packages CTA -->
+    <section class="team-cta-section" style="padding: 100px 0; background: var(--bg-secondary);">
+        <div class="container">
+            <div class="team-split-layout">
+                <div class="team-cta-content">
+                    <h2 style="font-size: 3.5rem; margin-bottom: 20px; color: white; line-height: 1.1;">Train The<br><span style="color: var(--accent-orange);">Entire Squad.</span></h2>
+                    <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 30px; font-size: 1.1rem;">We offer highly customized, scalable training solutions for high schools, collegiate programs, and professional sports clubs. Elevate your entire roster with bulk membership pricing and dedicated facility hours.</p>
+                    <a href="contact.html" class="btn btn-primary" style="padding: 15px 40px; font-size: 1.1rem;">Contact Sales</a>
+                </div>
+                <div class="team-cta-image">
+                    <img src="assets/images/memberships_team.png" alt="Team Training" style="width: 100%; height: auto; border-radius: var(--border-radius); box-shadow: 0 20px 40px rgba(0,0,0,0.5);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FAQ Section -->
+    <section class="faq-section" style="padding: 100px 0; background: var(--bg-primary);">
+        <div class="container">
+            <h2 class="section-title text-center">Frequently Asked Questions</h2>
+            <div class="faq-accordion" style="max-width: 800px; margin: 40px auto 0; display: flex; flex-direction: column; gap: 15px;">
+                <div class="faq-item glass">
+                    <button class="faq-header">
+                        <h3>Can I pause or freeze my membership?</h3>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-content">
+                        <div class="faq-inner">
+                            <p>Yes, all Elite and Pro Academy members can freeze their membership for up to 2 months per calendar year due to travel, injury, or off-season breaks.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item glass">
+                    <button class="faq-header">
+                        <h3>Do I need prior experience to join the Development tier?</h3>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-content">
+                        <div class="faq-inner">
+                            <p>Not at all. The Development tier is specifically designed for athletes looking to build fundamental strength, mechanics, and conditioning from the ground up.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item glass">
+                    <button class="faq-header">
+                        <h3>Are the 1-on-1 coaching sessions sport-specific?</h3>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-content">
+                        <div class="faq-inner">
+                            <p>Yes. When you book a 1-on-1 session, you will be paired with a coach who specializes in your specific sport and position to work on targeted mechanics and game IQ.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item glass">
+                    <button class="faq-header">
+                        <h3>Do you offer refunds?</h3>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-content">
+                        <div class="faq-inner">
+                            <p>We do not offer refunds on monthly memberships once the billing cycle has started. However, you can cancel your upcoming renewal at any time through the dashboard.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo mb-1" style="color: white; font-size: 1.5rem;"><svg width="28" height="28" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle; margin-right:5px;"><defs><linearGradient id="v-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff" /><stop offset="100%" stop-color="#ff5500" /></linearGradient></defs><path d="M10,20 L50,90 L90,20 L70,20 L50,60 L30,20 Z" fill="url(#v-grad)"/><path d="M30,35 L50,85 L70,35 L60,35 L50,65 L40,35 Z" fill="url(#v-grad)" opacity="0.5"/></svg>VELOCITY<span>SPORTS</span></a>
+                    <p style="opacity: 0.8; margin-bottom: 20px;">Empowering the next generation of athletes through elite coaching and world-class facilities.</p>
+                    <div class="footer-socials" style="display: flex; gap: 10px;">
+                        <a href="#" class="social-icon-sm" style="display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; border-radius: 50%; background: rgba(255,255,255,0.1); color: white; text-decoration: none; transition: all 0.3s ease;">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="#" class="social-icon-sm" style="display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; border-radius: 50%; background: rgba(255,255,255,0.1); color: white; text-decoration: none; transition: all 0.3s ease;">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                        <a href="#" class="social-icon-sm" style="display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; border-radius: 50%; background: rgba(255,255,255,0.1); color: white; text-decoration: none; transition: all 0.3s ease;">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="coaches.html">Our Coaches</a></li>
+                        <li><a href="facilities.html">Facilities</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Programs</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Football Academy</a></li>
+                        <li><a href="#">Basketball Elite</a></li>
+                        <li><a href="#">Athletics Pro</a></li>
+                        <li><a href="#">Badminton</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links" style="opacity: 0.8;">
+                        <li>📍 123 Sports Avenue, Athletic City</li>
+                        <li>📞 +1 (555) 123-4567</li>
+                        <li>✉️ hello@velocitysports.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Velocity Sports Academy. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
+
+

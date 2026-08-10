@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velocity Sports Academy</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/darkmode.css">
+</head>
+<body class="dark-mode"> <!-- Defaulting to dark mode for that energetic premium feel -->
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo"><svg width="28" height="28" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle; margin-right:5px;"><defs><linearGradient id="v-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff" /><stop offset="100%" stop-color="#ff5500" /></linearGradient></defs><path d="M10,20 L50,90 L90,20 L70,20 L50,60 L30,20 Z" fill="url(#v-grad)"/><path d="M30,35 L50,85 L70,35 L60,35 L50,65 L40,35 Z" fill="url(#v-grad)" opacity="0.5"/></svg>VELOCITY<span>SPORTS</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="home-2.html" class="active">Home 2</a>
+                <a href="about.html">About</a>
+                <a href="coaches.html">Coaches</a>
+                <a href="facilities.html">Facilities</a>
+                <a href="memberships.html">Pricing</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button id="rtl-toggle" class="icon-btn" title="Toggle RTL">⇄</button>
+                <button id="theme-toggle" class="icon-btn theme-toggle" title="Toggle Theme">&#9728;&#65039;</button>
+                <a href="dashboard.html" class="icon-btn" title="Dashboard">㗊</a>
+                <a href="login.html" class="btn btn-primary btn-sm">Login</a>
+                <button id="mobile-menu-btn" class="mobile-menu-btn">☰</button>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- 1. Premium Split Hero -->
+    <section class="premium-hero">
+        <div class="container">
+            <div class="premium-hero-container">
+                <!-- Left Side: Content -->
+                <div class="premium-hero-content animate-fade-in">
+                    <span class="badge mb-1">Velocity 2.0</span>
+                    <h1 class="hero-title">REDEFINE<br><span style="color: var(--accent-orange);">LIMITS</span></h1>
+                    <p>A multi-sport coaching academy showcasing programs (football, basketball, badminton, athletics), coach profiles, and facility photos publicly, with a student login to manage enrollment and track progress.</p>
+                    <div class="hero-btn-group">
+                        <a href="memberships.html" class="btn btn-primary">Enter the Arena</a>
+                        <a href="#programs" class="btn btn-outline">View Programs</a>
+                    </div>
+                </div>
+                <!-- Right Side: Visuals (No floating cards as requested) -->
+                <div class="premium-hero-image-wrapper animate-fade-in delay-2">
+                    <img src="assets/images/hero-main.png" alt="Velocity Academy Training" class="premium-hero-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. The Program Matrix -->
+    <section class="program-matrix bg-secondary">
+        <div class="container">
+            <h2 class="section-title text-center">Elite Disciplines</h2>
+            <div class="matrix-grid">
+                <div class="matrix-card" style="background-image: url('assets/images/prog_basketball_2.png');">
+                    <div class="matrix-overlay"></div>
+                    <div class="matrix-content">
+                        <h3>Basketball Pro</h3>
+                        <p>Advanced court vision and explosive vertical training.</p>
+                        <a href="coming-soon.html" class="btn btn-outline btn-sm mt-2">View Program</a>
+                    </div>
+                </div>
+                <div class="matrix-card" style="background-image: url('assets/images/prog_football_2.png');">
+                    <div class="matrix-overlay"></div>
+                    <div class="matrix-content">
+                        <h3>Football Elite</h3>
+                        <p>Tactical awareness and high-intensity match conditioning.</p>
+                        <a href="coming-soon.html" class="btn btn-outline btn-sm mt-2">View Program</a>
+                    </div>
+                </div>
+                <div class="matrix-card" style="background-image: url('assets/images/prog_athletics_2.png');">
+                    <div class="matrix-overlay"></div>
+                    <div class="matrix-content">
+                        <h3>Athletics Edge</h3>
+                        <p>Biomechanical sprint analysis and stamina building.</p>
+                        <a href="coming-soon.html" class="btn btn-outline btn-sm mt-2">View Program</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. The Coaching Roster (Tall Portrait Cards) -->
+    <section class="coaching-roster">
+        <div class="container">
+            <h2 class="section-title text-center">Master Coaches</h2>
+            <div class="roster-grid">
+                <div class="roster-card" style="background-image: url('assets/images/train-pro.png');">
+                    <div class="roster-info glass">
+                        <h4>James Carter</h4>
+                        <p class="badge">Head of Basketball</p>
+                        <div class="roster-details">
+                            <p>15 Years Pro Experience</p>
+                            <p>Former National Coach</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="roster-card" style="background-image: url('assets/images/athlete-2.png');">
+                    <div class="roster-info glass">
+                        <h4>Dr. Elena Vance</h4>
+                        <p class="badge">Sports Scientist</p>
+                        <div class="roster-details">
+                            <p>PhD in Biomechanics</p>
+                            <p>Olympic Consultant</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="roster-card" style="background-image: url('assets/images/athlete-3.png');">
+                    <div class="roster-info glass">
+                        <h4>Marcus Thorne</h4>
+                        <p class="badge">Lead Strength Coach</p>
+                        <div class="roster-details">
+                            <p>Elite Powerlifting Champ</p>
+                            <p>Injury Rehab Specialist</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="roster-card" style="background-image: url('assets/images/pedigree.png');">
+                    <div class="roster-info glass">
+                        <h4>Sarah Jenkins</h4>
+                        <p class="badge">Track & Field Pro</p>
+                        <div class="roster-details">
+                            <p>2x Gold Medalist</p>
+                            <p>Sprint Mechanics Expert</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. The Velocity Method (Sticky Scroll) -->
+    <section class="method-sticky bg-secondary">
+        <div class="container method-container">
+            <div class="method-left">
+                <h2 class="section-title method-title">The Velocity<br><span style="color: var(--accent-orange);">Methodology</span></h2>
+                <p class="method-desc">A four-phase scientific approach to unlocking ultimate human performance.</p>
+                <img src="assets/images/methodology_training.png" alt="Velocity Methodology" class="method-img">
+            </div>
+            <div class="method-right">
+                <div class="method-step glass">
+                    <div class="step-num">01</div>
+                    <h3>Biometric Assessment</h3>
+                    <p>We begin with a complete 3D skeletal and metabolic analysis to identify your baseline and muscular imbalances.</p>
+                </div>
+                <div class="method-step glass">
+                    <div class="step-num">02</div>
+                    <h3>Strength Foundation</h3>
+                    <p>Building core power and functional strength through tailored weight regimens and plyometrics.</p>
+                </div>
+                <div class="method-step glass">
+                    <div class="step-num">03</div>
+                    <h3>Sport-Specific Peak</h3>
+                    <p>Translating raw power into explosive, game-ready agility with high-velocity situational drills.</p>
+                </div>
+                <div class="method-step glass">
+                    <div class="step-num">04</div>
+                    <h3>Active Recovery</h3>
+                    <p>Utilizing cryotherapy, hydro-massage, and targeted nutrition to repair tissue and ensure continuous adaptation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Interactive Campus Map -->
+    <section class="campus-map">
+        <div class="container" style="position: relative;">
+            <div class="campus-split">
+                <div class="campus-content">
+                    <h2 class="section-title campus-title">Interactive Campus</h2>
+                    <p class="campus-desc">Explore our world-class facilities designed to elevate your athletic performance. From high-altitude chambers to biomechanics labs, every inch of our campus is engineered for excellence.</p>
+                    <ul class="campus-features">
+                        <li><span class="icon" style="color: var(--accent-orange);">✔</span> High-Performance Gyms</li>
+                        <li><span class="icon" style="color: var(--accent-blue);">✔</span> Olympic-Sized Pools</li>
+                        <li><span class="icon" style="color: var(--accent-orange);">✔</span> Biomechanics & Recovery Labs</li>
+                    </ul>
+                    <a href="facilities.html" class="btn btn-primary">Tour Facilities</a>
+                </div>
+                <div class="map-wrapper" style="background-image: url('assets/images/stadium_view.png'); height: 500px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                    <div class="hotspot" style="top: 30%; left: 25%;">
+                        <div class="hotspot-dot"></div>
+                        <div class="hotspot-tooltip glass">
+                            <h4>High-Performance Gym</h4>
+                            <p>State-of-the-art strength and conditioning equipment.</p>
+                        </div>
+                    </div>
+                    <div class="hotspot" style="top: 55%; left: 60%;">
+                        <div class="hotspot-dot"></div>
+                        <div class="hotspot-tooltip glass">
+                            <h4>Olympic Pool</h4>
+                            <p>50m climate-controlled pool for recovery and resistance.</p>
+                        </div>
+                    </div>
+                    <div class="hotspot" style="top: 70%; left: 35%;">
+                        <div class="hotspot-dot"></div>
+                        <div class="hotspot-tooltip glass">
+                            <h4>Biomechanics Lab</h4>
+                            <p>Advanced motion tracking and force-plate analysis.</p>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5.5 The Velocity Ecosystem (Performance Analytics) -->
+    <section class="eco-section">
+        <div class="container">
+            <div class="eco-split">
+                <div class="eco-visual" style="background-image: url('assets/images/facility_recovery.png');">
+                </div>
+                <div class="eco-content">
+                    <h2 class="section-title eco-title">The Velocity <span style="color: var(--accent-blue);">Ecosystem</span></h2>
+                    <p class="eco-desc">We believe in the power of data. Every athlete at Velocity is equipped with a biometric tracking vest that streams real-time kinematic data directly to our coaches' tablets on the sidelines.</p>
+                    <p class="eco-desc">From heart-rate variability during intense scrimmage sessions to absolute top-speed tracking in the 100m sprint, our AI engine processes over 10,000 data points per session to craft your perfect recovery and progression plan.</p>
+                    <a href="about.html" class="btn btn-outline mt-4">Discover Our Tech</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5.6 Championship Pedigree -->
+    <section class="pedigree-section" style="background-image: url('assets/images/facility_track.png');">
+        <div class="pedigree-overlay"></div>
+        <div class="container pedigree-content">
+            <h2 class="section-title text-center" style="margin-bottom: 10px;">Championship <span style="color: var(--accent-orange);">Pedigree</span></h2>
+            <p style="color: rgba(255,255,255,0.7); font-size: 1.2rem; max-width: 600px; margin: 0 auto;">Velocity Academy is globally recognized for producing elite talent. Our alumni compete in the highest leagues across the world.</p>
+            
+            <div class="glowing-stats">
+                <div class="glow-stat">
+                    <h3>45+</h3>
+                    <p>Pro Contracts Signed</p>
+                </div>
+                <div class="glow-stat">
+                    <h3>12</h3>
+                    <p>Olympic Medals</p>
+                </div>
+                <div class="glow-stat">
+                    <h3>$8M</h3>
+                    <p>In Scholarships Awarded</p>
+                </div>
+            </div>
+            
+            <h4 style="text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.5); margin-bottom: 20px;">Our Global Network</h4>
+            <div class="partner-marquee">
+                <div class="marquee-track">
+                    <span>Premier League Scouts</span>
+                    <span>•</span>
+                    <span>NBA G-League Affiliates</span>
+                    <span>•</span>
+                    <span>NCAA D1 Programs</span>
+                    <span>•</span>
+                    <span>EuroLeague</span>
+                    <span>•</span>
+                    <span>World Athletics</span>
+                    <span>•</span>
+                    <!-- Repeat for infinite illusion -->
+                    <span>Premier League Scouts</span>
+                    <span>•</span>
+                    <span>NBA G-League Affiliates</span>
+                    <span>•</span>
+                    <span>NCAA D1 Programs</span>
+                    <span>•</span>
+                    <span>EuroLeague</span>
+                    <span>•</span>
+                    <span>World Athletics</span>
+                    <span>•</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Upcoming Events (Neon List) -->
+    <section class="events-list-section bg-secondary">
+        <div class="container">
+            <h2 class="section-title text-center">Upcoming Events</h2>
+            <div class="events-list">
+                <div class="event-row">
+                    <div class="event-date">
+                        <span class="day">15</span>
+                        <span class="month">AUG</span>
+                    </div>
+                    <div class="event-info">
+                        <h3>Summer Elite Showcase</h3>
+                        <p>Scouts from top national teams will be in attendance.</p>
+                    </div>
+                    <div class="event-action">
+                        <a href="contact.html" class="btn btn-outline btn-sm">Register Now</a>
+                    </div>
+                </div>
+                <div class="event-row">
+                    <div class="event-date">
+                        <span class="day">22</span>
+                        <span class="month">AUG</span>
+                    </div>
+                    <div class="event-info">
+                        <h3>Biomechanics Masterclass</h3>
+                        <p>Guest lecture by Dr. Vance on sprint mechanics.</p>
+                    </div>
+                    <div class="event-action">
+                        <a href="contact.html" class="btn btn-outline btn-sm">Register Now</a>
+                    </div>
+                </div>
+                <div class="event-row">
+                    <div class="event-date">
+                        <span class="day">05</span>
+                        <span class="month">SEP</span>
+                    </div>
+                    <div class="event-info">
+                        <h3>Fall Academy Trials</h3>
+                        <p>Open tryouts for U16 and U18 basketball and football.</p>
+                    </div>
+                    <div class="event-action">
+                        <a href="contact.html" class="btn btn-outline btn-sm">Register Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo mb-1" style="color: white; font-size: 1.5rem;"><svg width="28" height="28" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle; margin-right:5px;"><defs><linearGradient id="v-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff" /><stop offset="100%" stop-color="#ff5500" /></linearGradient></defs><path d="M10,20 L50,90 L90,20 L70,20 L50,60 L30,20 Z" fill="url(#v-grad)"/><path d="M30,35 L50,85 L70,35 L60,35 L50,65 L40,35 Z" fill="url(#v-grad)" opacity="0.5"/></svg>VELOCITY<span>SPORTS</span></a>
+                    <p style="opacity: 0.8; margin-bottom: 20px;">Empowering the next generation of athletes through elite coaching and world-class facilities.</p>
+                    <div class="footer-socials" style="display: flex; gap: 10px;">
+                        <a href="#" class="social-icon-sm" style="display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; border-radius: 50%; background: rgba(255,255,255,0.1); color: white; text-decoration: none; transition: all 0.3s ease;">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="#" class="social-icon-sm" style="display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; border-radius: 50%; background: rgba(255,255,255,0.1); color: white; text-decoration: none; transition: all 0.3s ease;">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                        <a href="#" class="social-icon-sm" style="display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; border-radius: 50%; background: rgba(255,255,255,0.1); color: white; text-decoration: none; transition: all 0.3s ease;">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="coaches.html">Our Coaches</a></li>
+                        <li><a href="facilities.html">Facilities</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Programs</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Football Academy</a></li>
+                        <li><a href="#">Basketball Elite</a></li>
+                        <li><a href="#">Athletics Pro</a></li>
+                        <li><a href="#">Badminton</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links" style="opacity: 0.8;">
+                        <li>📍 123 Sports Avenue, Athletic City</li>
+                        <li>📞 +1 (555) 123-4567</li>
+                        <li>✉️ hello@velocitysports.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Velocity Sports Academy. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
+
+

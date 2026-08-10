@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Velocity Sports Academy</title>
+    <meta name="description" content="Login to your Velocity Sports Academy athlete portal.">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/darkmode.css">
+    <style>
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-primary);
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        /* Top-right utility buttons */
+        .auth-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 9999;
+        }
+        .auth-controls .icon-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .auth-controls .icon-btn:hover {
+            background: var(--accent-orange);
+            color: white;
+            border-color: var(--accent-orange);
+            transform: scale(1.1);
+        }
+
+        /* Auth Card */
+        .auth-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px 36px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            animation: fadeIn 0.4s ease;
+        }
+
+        .auth-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+        .auth-logo span { color: var(--accent-orange); }
+
+        .auth-heading {
+            text-align: center;
+            margin-bottom: 6px;
+            font-size: 1.6rem;
+            font-family: var(--font-heading);
+            color: var(--text-primary);
+        }
+        .auth-subtext {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 28px;
+        }
+
+        /* Form Fields */
+        .auth-label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .auth-input-wrap {
+            position: relative;
+            margin-bottom: 18px;
+        }
+        .auth-input-wrap .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 1rem;
+            pointer-events: none;
+        }
+        .auth-input-wrap input {
+            width: 100%;
+            padding: 13px 46px 13px 42px;
+            background: var(--bg-primary);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            box-sizing: border-box;
+        }
+        /* RTL direction fixes */
+        [dir="rtl"] .auth-input-wrap .input-icon {
+            left: auto;
+            right: 14px;
+        }
+        [dir="rtl"] .auth-input-wrap input {
+            padding: 13px 42px 13px 46px;
+        }
+        [dir="rtl"] .toggle-password {
+            right: auto;
+            left: 14px;
+        }
+        .auth-input-wrap input:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 0 3px rgba(255, 85, 0, 0.15);
+        }
+        .auth-input-wrap input::placeholder { color: var(--text-secondary); opacity: 0.6; }
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            transition: color 0.2s;
+        }
+        .toggle-password:hover { color: var(--accent-orange); }
+
+        /* Row */
+        .auth-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            font-size: 0.875rem;
+        }
+        .auth-row label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+        .auth-row input[type="checkbox"] { accent-color: var(--accent-orange); }
+        .auth-row a { color: var(--accent-blue); text-decoration: none; transition: color 0.2s; }
+        .auth-row a:hover { color: var(--accent-orange); }
+
+        /* Submit Button */
+        .auth-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--accent-orange), #e64d00);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: var(--font-heading);
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 85, 0, 0.4);
+        }
+
+        /* Divider */
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 22px 0;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--glass-border);
+        }
+
+        /* Social Buttons */
+        .social-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--bg-primary);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        .social-btn:hover {
+            border-color: var(--accent-orange);
+            background: rgba(255, 85, 0, 0.05);
+        }
+
+        /* Footer text */
+        .auth-footer-text {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .auth-footer-text a {
+            color: var(--accent-orange);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .auth-footer-text a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body class="dark-mode">
+
+    <!-- RTL + Theme Controls -->
+    <div class="auth-controls">
+        <button class="icon-btn" id="rtl-toggle" title="Toggle RTL">&#8646;</button>
+        <button class="icon-btn theme-toggle" id="theme-toggle" title="Toggle Theme">☀️</button>
+    </div>
+
+    <div class="auth-page">
+        <div class="auth-card">
+
+            <!-- Logo -->
+            <a href="index.html" class="auth-logo">
+                <svg width="26" height="26" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs><linearGradient id="v-grad-l" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#ff5500"/></linearGradient></defs>
+                    <path d="M10,20 L50,90 L90,20 L70,20 L50,60 L30,20 Z" fill="url(#v-grad-l)"/>
+                    <path d="M30,35 L50,85 L70,35 L60,35 L50,65 L40,35 Z" fill="url(#v-grad-l)" opacity="0.5"/>
+                </svg>
+                VELOCITY<span>SPORTS</span>
+            </a>
+
+            <h1 class="auth-heading">Welcome Back!</h1>
+            <p class="auth-subtext">Login to your athlete portal</p>
+
+            <form action="dashboard.html" id="login-form">
+                <!-- Email -->
+                <label class="auth-label" for="login-email">Email Address</label>
+                <div class="auth-input-wrap">
+                    <span class="input-icon">✉</span>
+                    <input type="email" id="login-email" placeholder="john.doe@example.com" required autocomplete="email">
+                </div>
+
+                <!-- Password -->
+                <label class="auth-label" for="login-password">Password</label>
+                <div class="auth-input-wrap">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="login-password" placeholder="Min. 8 characters" required autocomplete="current-password">
+                    <button type="button" class="toggle-password" onclick="togglePass('login-password', this)" title="Show/Hide Password">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                </div>
+
+                <!-- Remember + Forgot -->
+                <div class="auth-row">
+                    <label><input type="checkbox" id="remember-me"> Remember me</label>
+                    <a href="#">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="auth-btn">Sign In</button>
+            </form>
+
+            <div class="auth-divider">OR</div>
+
+            <button class="social-btn" type="button">
+                <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                Continue with Google
+            </button>
+            <button class="social-btn" type="button">
+                <svg width="18" height="18" viewBox="0 0 814 1000" fill="currentColor"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-42.8-162.2-110.7C115.9 814 57.8 705.4 57.8 601.8c0-177.5 114.5-270.8 230.4-270.8 60.1 0 110.1 39.5 148.8 39.5 37 0 94.9-41.5 163.7-41.5 26.2 0 108.2 2.6 163.7 103.5zm-119.8-220.6c28.9-34.4 49.6-82.3 49.6-130.3 0-6.4-.6-12.9-1.9-18.1-47.7 1.9-104.5 32.5-139.6 72.7-26.9 30.1-51.5 78-51.5 126.6 0 7.1 1.3 14.2 1.9 16.5 3.2.6 8.4 1.3 13.5 1.3 43.5 0 97.1-29.5 127.9-68.7z"/></svg>
+                Continue with Apple
+            </button>
+
+            <p class="auth-footer-text">Don't have an account? <a href="register.html">Register Here</a></p>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        function togglePass(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+            btn.innerHTML = isPassword
+                ? '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
+                : '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+        }
+    </script>
+</body>
+</html>

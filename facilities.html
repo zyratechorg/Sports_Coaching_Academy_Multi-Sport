@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facilities - Velocity Sports Academy</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/darkmode.css">
+    <style>
+        .page-header {
+            padding: 120px 0 60px;
+            text-align: center;
+            background: var(--bg-secondary);
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-auto-rows: 250px;
+            gap: 20px;
+            padding: 40px 0;
+        }
+        .gallery-item {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            position: relative;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-normal);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        .gallery-item.large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+        .gallery-item.tall {
+            grid-row: span 2;
+        }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.8) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        .gallery-overlay h3 {
+            color: white;
+            margin: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-item.large, .gallery-item.tall {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo"><svg width="28" height="28" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle; margin-right:5px;"><defs><linearGradient id="v-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff" /><stop offset="100%" stop-color="#ff5500" /></linearGradient></defs><path d="M10,20 L50,90 L90,20 L70,20 L50,60 L30,20 Z" fill="url(#v-grad)"/><path d="M30,35 L50,85 L70,35 L60,35 L50,65 L40,35 Z" fill="url(#v-grad)" opacity="0.5"/></svg>VELOCITY<span>SPORTS</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="home-2.html">Home 2</a>
+                <a href="about.html">About</a>
+                <a href="coaches.html">Coaches</a>
+                <a href="facilities.html" class="active">Facilities</a>
+                <a href="memberships.html">Pricing</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button id="rtl-toggle" class="icon-btn" title="Toggle RTL">⇄</button>
+                <button id="theme-toggle" class="icon-btn theme-toggle" title="Toggle Theme">&#9728;&#65039;</button>
+                <a href="dashboard.html" class="icon-btn" title="Dashboard">㗊</a>
+                <a href="login.html" class="btn btn-primary btn-sm">Login</a>
+                <button id="mobile-menu-btn" class="mobile-menu-btn">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1 class="hero-title animate-fade-in" style="font-size: 3rem;">OUR <span>FACILITIES</span></h1>
+            <p class="hero-subtitle animate-fade-in delay-1" style="max-width: 600px; margin: 0 auto; color: var(--text-secondary);">Train in world-class environments designed to push your limits and maximize your potential.</p>
+        </div>
+    </header>
+
+    
+    <!-- 1. The Architecture of Performance (Sticky Specs) -->
+    <section class="architecture-section" style="padding: 80px 0;">
+        <div class="container">
+            <div class="arch-layout">
+                <div class="arch-sticky">
+                    <h2 class="section-title" style="font-size: 2.8rem; text-align: left; line-height: 1.1;">THE ARCHITECTURE<br>OF <span style="color: var(--accent-blue);">PERFORMANCE</span></h2>
+                    <img src="assets/images/about_facility.png" alt="Facility Blueprint" class="arch-img animate-fade-in" style="border-radius: var(--border-radius); box-shadow: 0 20px 40px rgba(0,0,0,0.5); margin-top: 20px; width: 100%; height: auto;">
+                </div>
+                <div class="arch-scroll">
+                    <div class="spec-card glass animate-fade-in delay-1">
+                        <div class="spec-icon">📏</div>
+                        <h3>50,000 Sq Ft.</h3>
+                        <p>A massive, unbroken expanse of pure potential, housing multiple specialized training zones under one climate-controlled roof.</p>
+                    </div>
+                    <div class="spec-card glass animate-fade-in delay-2">
+                        <div class="spec-icon">🌡️</div>
+                        <h3>Hyper-Climate Control</h3>
+                        <p>Environmental chambers capable of simulating altitude (up to 12,000ft), extreme heat, and humidity for elite adaptation.</p>
+                    </div>
+                    <div class="spec-card glass animate-fade-in delay-3">
+                        <div class="spec-icon">⚡</div>
+                        <h3>Biometric Integration</h3>
+                        <p>The entire facility is wired with RFID and motion sensors, instantly logging every sprint, jump, and lift to your personal dashboard.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. The Biomechanics Lab (Hover-Reveal Data) -->
+    <section class="biomechanics-section bg-secondary" style="padding: 100px 0;">
+        <div class="container">
+            <h2 class="section-title text-center">The Biomechanics Lab</h2>
+            <div class="biomech-grid mt-4">
+                <div class="biomech-card glass">
+                    <div class="scan-line"></div>
+                    <div class="biomech-inner">
+                        <div class="biomech-icon">🎥</div>
+                        <h3>Motion Capture</h3>
+                    </div>
+                    <div class="biomech-data">
+                        <p class="data-row"><span>Cameras:</span> <span>24x 1000fps</span></p>
+                        <p class="data-row"><span>Accuracy:</span> <span>0.1mm</span></p>
+                        <p class="data-row"><span>Analysis:</span> <span>Real-time Kinematics</span></p>
+                    </div>
+                </div>
+                <div class="biomech-card glass delay-1">
+                    <div class="scan-line"></div>
+                    <div class="biomech-inner">
+                        <div class="biomech-icon">👣</div>
+                        <h3>Force Plates</h3>
+                    </div>
+                    <div class="biomech-data">
+                        <p class="data-row"><span>Sensors:</span> <span>Embedded Turf</span></p>
+                        <p class="data-row"><span>Metrics:</span> <span>RFD, Peak Force</span></p>
+                        <p class="data-row"><span>Sync:</span> <span>Video Overlay</span></p>
+                    </div>
+                </div>
+                <div class="biomech-card glass delay-2">
+                    <div class="scan-line"></div>
+                    <div class="biomech-inner">
+                        <div class="biomech-icon">🫁</div>
+                        <h3>O2 Tracking</h3>
+                    </div>
+                    <div class="biomech-data">
+                        <p class="data-row"><span>Testing:</span> <span>VO2 Max</span></p>
+                        <p class="data-row"><span>Masks:</span> <span>Wireless Telemetry</span></p>
+                        <p class="data-row"><span>Lactate:</span> <span>Instant Blood Analysers</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Existing Gallery Section -->
+    <section class="gallery-section">
+        <div class="container">
+            <h2 class="section-title text-center" style="margin-bottom: 40px;">Training Zones</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item large animate-fade-in delay-1">
+                    <img src="assets/images/facility_court.png" alt="Main Court">
+                    <div class="gallery-overlay">
+                        <h3>Championship Basketball Court</h3>
+                    </div>
+                </div>
+                
+                <div class="gallery-item animate-fade-in delay-2">
+                    <img src="assets/images/facility_training.png" alt="Training Center">
+                    <div class="gallery-overlay">
+                        <h3>High-Performance Gym</h3>
+                    </div>
+                </div>
+                
+                <div class="gallery-item tall animate-fade-in delay-3">
+                    <img src="assets/images/facility_pitch.png" alt="Football Pitch">
+                    <div class="gallery-overlay">
+                        <h3>Indoor Turf Pitch</h3>
+                    </div>
+                </div>
+                
+                <div class="gallery-item animate-fade-in delay-1">
+                    <img src="assets/images/facility_recovery.png" alt="Recovery Room">
+                    <div class="gallery-overlay">
+                        <h3>Recovery & Physio Center</h3>
+                    </div>
+                </div>
+                
+                <div class="gallery-item animate-fade-in delay-2">
+                    <img src="assets/images/facility_track.png" alt="Athletics Track">
+                    <div class="gallery-overlay">
+                        <h3>Sprint Track</h3>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 3. Interactive Floor Plan (Tabbed Layout) -->
+    <section class="floorplan-section bg-secondary" style="padding: 100px 0;">
+        <div class="container">
+            <h2 class="section-title text-center">Facility Map</h2>
+            
+            <div class="fp-tabs">
+                <button class="fp-tab active" data-target="pane-ground">Ground Floor</button>
+                <button class="fp-tab" data-target="pane-level1">Level 1</button>
+                <button class="fp-tab" data-target="pane-rooftop">Rooftop</button>
+            </div>
+
+            <div class="fp-content-area">
+                <div class="fp-pane active" id="pane-ground">
+                    <div class="fp-info glass" style="justify-content: flex-start;">
+                        <h3 style="margin-bottom: 15px;">The Proving Grounds</h3>
+                        <p>Features the 100m indoor sprint track, embedded force plates, and the primary championship-sized basketball courts.</p>
+                        
+                        <ul style="list-style: none; padding: 0; margin-top: 25px; margin-bottom: 30px;">
+                            <li style="margin-bottom: 12px; color: var(--text-secondary); display: flex; align-items: center;"><span style="color: var(--accent-orange); margin-right: 10px; font-size: 1.2rem;">✓</span> 100m Mondo Sprint Track</li>
+                            <li style="margin-bottom: 12px; color: var(--text-secondary); display: flex; align-items: center;"><span style="color: var(--accent-orange); margin-right: 10px; font-size: 1.2rem;">✓</span> Embedded Force Plates</li>
+                            <li style="margin-bottom: 12px; color: var(--text-secondary); display: flex; align-items: center;"><span style="color: var(--accent-orange); margin-right: 10px; font-size: 1.2rem;">✓</span> Dual Championship Courts</li>
+                        </ul>
+                        
+                        <div style="display: flex; gap: 40px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+                            <div>
+                                <h4 style="color: var(--accent-blue); margin-bottom: 5px; font-size: 1.8rem; font-family: var(--font-heading);">25k</h4>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px;">Square Feet</p>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--accent-blue); margin-bottom: 5px; font-size: 1.8rem; font-family: var(--font-heading);">3</h4>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px;">Primary Zones</p>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="btn btn-primary" style="margin-top: 30px; display: inline-block;">Book a Tour</a>
+                    </div>
+                    <div class="fp-img-wrapper">
+                        <img src="assets/images/blueprint_ground.png" alt="Ground Floor Blueprint" class="fp-img">
+                    </div>
+                </div>
+                <div class="fp-pane" id="pane-level1">
+                    <div class="fp-info glass" style="justify-content: flex-start;">
+                        <h3 style="margin-bottom: 15px;">Strength & Recovery</h3>
+                        <p>Houses our elite weight room, the Biomechanics Lab, and the holistic recovery suite including cryotherapy and hydro-pools.</p>
+                        
+                        <ul style="list-style: none; padding: 0; margin-top: 25px; margin-bottom: 30px;">
+                            <li style="margin-bottom: 12px; color: var(--text-secondary); display: flex; align-items: center;"><span style="color: var(--accent-orange); margin-right: 10px; font-size: 1.2rem;">✓</span> Olympic Lifting Platforms</li>
+                            <li style="margin-bottom: 12px; color: var(--text-secondary); display: flex; align-items: center;"><span style="color: var(--accent-orange); margin-right: 10px; font-size: 1.2rem;">✓</span> -140°C Cryotherapy Chambers</li>
+                            <li style="margin-bottom: 12px; color: var(--text-secondary); display: flex; align-items: center;"><span style="color: var(--accent-orange); margin-right: 10px; font-size: 1.2rem;">✓</span> Contrast Therapy Pools</li>
+                        </ul>
+                        
+                        <div style="display: flex; gap: 40px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+                            <div>
+                                <h4 style="color: var(--accent-blue); margin-bottom: 5px; font-size: 1.8rem; font-family: var(--font-heading);">15k</h4>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px;">Square Feet</p>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--accent-blue); margin-bottom: 5px; font-size: 1.8rem; font-family: var(--font-heading);">24/7</h4>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px;">Access</p>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="btn btn-primary" style="margin-top: 30px; display: inline-block;">Book a Tour</a>
+                    </div>
+                    <div class="fp-img-wrapper">
+                        <img src="assets/images/blueprint_level1.png" alt="Level 1 Blueprint" class="fp-img">
+                    </div>
+                </div>
+                <div class="fp-pane" id="pane-rooftop">
+                    <div class="fp-info glass" style="justify-content: flex-start;">
+                        <h3 style="margin-bottom: 15px;">Open Air Agility</h3>
+                        <p>A specialized outdoor turf area designed for agility drills, tactical training, and sunrise conditioning sessions.</p>
+                        
+                        <ul style="list-style: none; padding: 0; margin-top: 25px; margin-bottom: 30px;">
+                            <li style="margin-bottom: 12px; color: var(--text-secondary); display: flex; align-items: center;"><span style="color: var(--accent-orange); margin-right: 10px; font-size: 1.2rem;">✓</span> Premium Synthetic Turf</li>
+                            <li style="margin-bottom: 12px; color: var(--text-secondary); display: flex; align-items: center;"><span style="color: var(--accent-orange); margin-right: 10px; font-size: 1.2rem;">✓</span> Prowler Sled Lanes</li>
+                            <li style="margin-bottom: 12px; color: var(--text-secondary); display: flex; align-items: center;"><span style="color: var(--accent-orange); margin-right: 10px; font-size: 1.2rem;">✓</span> High-Intensity Lighting</li>
+                        </ul>
+                        
+                        <div style="display: flex; gap: 40px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+                            <div>
+                                <h4 style="color: var(--accent-blue); margin-bottom: 5px; font-size: 1.8rem; font-family: var(--font-heading);">10k</h4>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px;">Square Feet</p>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--accent-blue); margin-bottom: 5px; font-size: 1.8rem; font-family: var(--font-heading);">100%</h4>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px;">All-Weather</p>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="btn btn-primary" style="margin-top: 30px; display: inline-block;">Book a Tour</a>
+                    </div>
+                    <div class="fp-img-wrapper">
+                        <img src="assets/images/blueprint_rooftop.png" alt="Rooftop Blueprint" class="fp-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Experience Velocity (Virtual Tour CTA) -->
+    <section class="virtual-tour-section">
+        <div class="vt-bg" style="background-image: url('assets/images/campus_aerial.png');"></div>
+        <div class="vt-overlay"></div>
+        <div class="vt-content">
+            <h2 style="font-size: 3.5rem; margin-bottom: 20px; color: white;">Experience Velocity</h2>
+            <p style="color: var(--text-secondary); font-size: 1.2rem; max-width: 600px; margin: 0 auto 40px;">Step inside the world's most advanced athletic training facility.</p>
+            <button class="play-btn">
+                <span class="play-icon">▶</span>
+            </button>
+            <p style="margin-top: 20px; font-weight: bold; letter-spacing: 2px;">WATCH VIRTUAL TOUR</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo mb-1" style="color: white; font-size: 1.5rem;"><svg width="28" height="28" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle; margin-right:5px;"><defs><linearGradient id="v-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff" /><stop offset="100%" stop-color="#ff5500" /></linearGradient></defs><path d="M10,20 L50,90 L90,20 L70,20 L50,60 L30,20 Z" fill="url(#v-grad)"/><path d="M30,35 L50,85 L70,35 L60,35 L50,65 L40,35 Z" fill="url(#v-grad)" opacity="0.5"/></svg>VELOCITY<span>SPORTS</span></a>
+                    <p style="opacity: 0.8; margin-bottom: 20px;">Empowering the next generation of athletes through elite coaching and world-class facilities.</p>
+                    <div class="footer-socials" style="display: flex; gap: 10px;">
+                        <a href="#" class="social-icon-sm" style="display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; border-radius: 50%; background: rgba(255,255,255,0.1); color: white; text-decoration: none; transition: all 0.3s ease;">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="#" class="social-icon-sm" style="display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; border-radius: 50%; background: rgba(255,255,255,0.1); color: white; text-decoration: none; transition: all 0.3s ease;">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                        <a href="#" class="social-icon-sm" style="display: flex; align-items: center; justify-content: center; width: 35px; height: 35px; border-radius: 50%; background: rgba(255,255,255,0.1); color: white; text-decoration: none; transition: all 0.3s ease;">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="coaches.html">Our Coaches</a></li>
+                        <li><a href="facilities.html">Facilities</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Programs</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Football Academy</a></li>
+                        <li><a href="#">Basketball Elite</a></li>
+                        <li><a href="#">Athletics Pro</a></li>
+                        <li><a href="#">Badminton</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links" style="opacity: 0.8;">
+                        <li>📍 123 Sports Avenue, Athletic City</li>
+                        <li>📞 +1 (555) 123-4567</li>
+                        <li>✉️ hello@velocitysports.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Velocity Sports Academy. All rights reserved.
+            </div>
+        </div>
+    </footer>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
+
+
