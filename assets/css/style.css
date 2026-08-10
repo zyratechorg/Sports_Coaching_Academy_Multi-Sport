@@ -2553,6 +2553,7 @@ footer {
     margin-bottom: 10px;
     background: linear-gradient(90deg, var(--accent-blue), var(--accent-orange));
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 .glow-stat p {
