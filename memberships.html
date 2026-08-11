@@ -17,6 +17,12 @@
             transition: transform var(--transition-normal);
             position: relative;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .pricing-card .btn {
+            margin-top: auto;
         }
         .pricing-card:hover {
             transform: translateY(-10px);
@@ -99,10 +105,10 @@
         </div>
     </nav>
 
-    <header class="page-header" style="padding: 120px 0 60px; text-align: center; background: var(--bg-secondary);">
-        <div class="container">
-            <h1 class="hero-title animate-fade-in" style="font-size: 3rem;">TRAINING <span>PLANS</span></h1>
-            <p class="hero-subtitle animate-fade-in delay-1" style="max-width: 600px; margin: 0 auto; color: var(--text-secondary);">Choose the membership tier that aligns with your athletic goals.</p>
+    <header class="page-header" style="padding: 160px 0 100px; text-align: center; background: linear-gradient(rgba(18,18,18,0.7), rgba(18,18,18,0.9)), url('assets/images/memberships_hero.png') center/cover; position: relative;">
+        <div class="container" style="position: relative; z-index: 2;">
+            <h1 class="hero-title animate-fade-in" style="font-size: 3.5rem; color: #ffffff;">TRAINING <span style="color: var(--accent-orange);">PLANS</span></h1>
+            <p class="hero-subtitle animate-fade-in delay-1" style="max-width: 600px; margin: 0 auto; color: rgba(255,255,255,0.8); font-size: 1.2rem; line-height: 1.8;">Choose the membership tier that aligns with your athletic goals.</p>
         </div>
     </header>
 
@@ -216,7 +222,7 @@
         <div class="container">
             <div class="team-split-layout">
                 <div class="team-cta-content">
-                    <h2 style="font-size: 3.5rem; margin-bottom: 20px; color: white; line-height: 1.1;">Train The<br><span style="color: var(--accent-orange);">Entire Squad.</span></h2>
+                    <h2 style="font-size: 3.5rem; margin-bottom: 20px; color: var(--text-primary); line-height: 1.1;">Train The<br><span style="color: var(--accent-orange);">Entire Squad.</span></h2>
                     <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 30px; font-size: 1.1rem;">We offer highly customized, scalable training solutions for high schools, collegiate programs, and professional sports clubs. Elevate your entire roster with bulk membership pricing and dedicated facility hours.</p>
                     <a href="contact.html" class="btn btn-primary" style="padding: 15px 40px; font-size: 1.1rem;">Contact Sales</a>
                 </div>

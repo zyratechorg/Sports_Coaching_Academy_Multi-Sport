@@ -8,6 +8,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (currentTheme === 'dark') {
         body.classList.add('dark-mode');
         if(themeToggleBtn) themeToggleBtn.innerHTML = '☀️'; // Sun icon for dark mode
+    } else if (currentTheme === 'light') {
+        body.classList.remove('dark-mode');
+        if(themeToggleBtn) themeToggleBtn.innerHTML = '🌙'; // Moon icon for light mode
     }
 
     if (themeToggleBtn) {

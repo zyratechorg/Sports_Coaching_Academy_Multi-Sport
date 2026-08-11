@@ -279,6 +279,19 @@
             text-decoration: none;
         }
         .auth-footer-text a:hover { text-decoration: underline; }
+
+        /* Mobile specific fixes to keep controls out of the container */
+        @media (max-width: 768px) {
+            .auth-controls {
+                position: absolute;
+                top: 15px;
+                right: 15px;
+            }
+            .auth-page {
+                justify-content: flex-start;
+                padding-top: 80px;
+            }
+        }
     </style>
 </head>
 <body class="dark-mode">
