@@ -2274,7 +2274,8 @@ footer .social-icon-sm {
     font-size: 1.2rem;
 }
 .x-mark {
-    color: rgba(255,255,255,0.2);
+    color: var(--text-secondary);
+    opacity: 0.4;
     font-weight: 500;
 }
 
