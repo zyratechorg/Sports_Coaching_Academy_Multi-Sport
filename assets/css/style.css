@@ -86,6 +86,8 @@ ul {
 .gap-1 { gap: 1rem; }
 .gap-2 { gap: 2rem; }
 .gap-3 { gap: 3rem; }
+.gap-4 { gap: 4rem; }
+.gap-5 { gap: 5rem; }
 
 .grid { display: grid; }
 .grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
@@ -1327,14 +1329,11 @@ footer .social-icon-sm {
 .event-info h3 { margin-bottom: 5px; color: var(--text-primary); }
 .event-info p { margin: 0; color: var(--text-secondary); }
 .event-action {
-    opacity: 0;
-    transform: translateX(20px);
-    transition: all 0.3s ease;
-}
-.event-row:hover .event-action {
     opacity: 1;
     transform: translateX(0);
+    transition: all 0.3s ease;
 }
+
 @media (max-width: 768px) {
     .event-row { flex-direction: column; text-align: center; gap: 15px; }
     .event-info { padding: 15px 0; }
@@ -1463,14 +1462,15 @@ footer .social-icon-sm {
 .impact-stat {
     padding: 30px;
     border-radius: var(--border-radius);
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.05);
-    transition: transform 0.3s ease;
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
 .impact-stat:hover {
     transform: translateY(-10px);
-    background: rgba(255,255,255,0.06);
-    border-color: rgba(0,240,255,0.3);
+    border-color: var(--accent-blue);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
 }
 .counter-wrap {
     display: flex;
@@ -1493,7 +1493,7 @@ footer .social-icon-sm {
 }
 .impact-label {
     font-size: 1.1rem;
-    color: white;
+    color: var(--text-primary);
     font-weight: 500;
 }
 @media (max-width: 992px) {
@@ -2010,10 +2010,7 @@ footer .social-icon-sm {
 }
 .biomech-inner {
     transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    transform: translateY(40px);
-}
-.biomech-card:hover .biomech-inner {
-    transform: translateY(-20px);
+    transform: none;
 }
 .scan-line {
     position: absolute;
@@ -2049,12 +2046,10 @@ footer .social-icon-sm {
     margin-bottom: 20px;
 }
 .biomech-data {
-    opacity: 0;
+    opacity: 1;
     transition: all 0.4s ease;
 }
-.biomech-card:hover .biomech-data {
-    opacity: 1;
-}
+
 .data-row {
     display: flex;
     justify-content: space-between;
@@ -2094,7 +2089,6 @@ footer .social-icon-sm {
 }
 .fp-content-area {
     position: relative;
-    min-height: 600px;
     border-radius: var(--border-radius);
     overflow: hidden;
 }
@@ -2104,7 +2098,8 @@ footer .social-icon-sm {
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.5s ease;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
     align-items: stretch;
     gap: 40px;
 }
@@ -2114,22 +2109,26 @@ footer .social-icon-sm {
     pointer-events: auto;
 }
 .fp-img-wrapper {
-    flex: 1.5;
     border-radius: var(--border-radius);
     overflow: hidden;
+    position: relative;
+    min-height: 350px; /* Minimum height in case text is very short */
 }
 .fp-img {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 .fp-info {
-    flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 40px;
+    padding: 30px 40px;
     border-left: 4px solid var(--accent-orange);
+    height: 100%;
 }
 .fp-info h3 {
     margin-top: 0;
@@ -2144,8 +2143,14 @@ footer .social-icon-sm {
 }
 
 @media (max-width: 992px) {
+    .fp-content-area {
+        height: auto;
+    }
     .fp-pane {
-        flex-direction: column-reverse;
+        grid-template-columns: 1fr;
+    }
+    .fp-pane.active {
+        height: auto;
     }
     .fp-img-wrapper {
         min-height: 350px;
